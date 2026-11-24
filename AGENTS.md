@@ -36,5 +36,4 @@ use the editor.
 - Keep ViaCEP in a cancellable browser hook with current-CEP guards and manual-edit protection; why: no credentials are needed and late responses must not overwrite customer changes.
 - Preserve the original image bytes through project-scoped asset pointers; why: copied pointers from another project do not resolve locally.
 - Preserve AI recommendations in the existing server function and gateway SDK; why: keep its catalog constraints and credentials off the browser.
-- Keep customer reviews in CustomerReviews with explicit demo/verified flags; why: sample reviews must never show as real buyers or verified purchases.
 - No backend is connected; the copied Supabase integration was removed; why: the storefront uses only a static catalog and browser storage.
