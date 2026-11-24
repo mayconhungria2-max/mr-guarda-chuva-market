@@ -34,3 +34,10 @@ describe("store rules", () => {
     expect(parseSavedCart([null, valid, { ...valid, quantity: -1 }, { ...valid, color: "cor inexistente" }])).toEqual([valid]);
   });
 });
+
+import { PRODUCTS as __P } from "@/lib/catalog";
+describe("preço mínimo", () => {
+  it("nenhum guarda-chuva custa menos de R$ 89,90", () => {
+    for (const p of __P) expect(p.price).toBeGreaterThanOrEqual(89.9);
+  });
+});
