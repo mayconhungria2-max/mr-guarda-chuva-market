@@ -10,11 +10,14 @@ import transpRua from "@/assets/reviews/transparente-rua.webp.asset.json";
 import branco from "@/assets/reviews/branco-fechado.webp.asset.json";
 import brancoCabo from "@/assets/reviews/branco-cabo.webp.asset.json";
 import vermelho from "@/assets/reviews/vermelho-aberto.webp.asset.json";
+import video from "@/assets/reviews/avaliacao-cliente-video.mp4.asset.json";
+import videoCapa from "@/assets/reviews/avaliacao-cliente-video-capa.webp.asset.json";
 import marinho from "@/assets/reviews/marinho-mesa.webp.asset.json";
 
-type Review = { id: string; author: string; variant?: string; rating: number; comment: string; photo: string; photoAlt: string };
+type Review = { id: string; author: string; variant?: string; rating: number; comment: string; photo: string; photoAlt: string; video?: string };
 
 const REVIEWS: Review[] = [
+  { id: "v1", author: "T**a", variant: "Vermelho", rating: 5, comment: "Chegou certinho, cor linda e o cabo é bem firme. Gostei muito!", photo: videoCapa.url, photoAlt: "Vídeo da cliente mostrando o guarda-chuva vermelho", video: video.url },
   { id: "1", author: "M**S *** R**A", variant: "Preto", rating: 5, comment: "Gostei, muito leve e realmente funciona como está na descrição, material de ótima qualidade.", photo: preto.url, photoAlt: "Cliente sorrindo com guarda-chuva preto aberto na rua" },
   { id: "2", author: "f**z", variant: "Cinza", rating: 5, comment: "Adorei, cor linda, muito reforçado, entrega tudo que diz. 10/10", photo: interno.url, photoAlt: "Parte interna cinza com varetas amarelas reforçadas" },
   { id: "3", author: "A**a", variant: "Azul", rating: 5, comment: "A sombrinha é bem bonita. Forte, em duas cores, uma por fora e outra por dentro. Tecido bom, o cabo abre e fecha pra você pendurar. Tamanho ótimo e os varões são bem bons.", photo: azul.url, photoAlt: "Guarda-chuva azul aberto" },
@@ -58,7 +61,11 @@ export function CustomerReviews() {
       <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {REVIEWS.slice(0, shown).map((r) => (
           <li key={r.id} className="overflow-hidden rounded-2xl border border-border bg-card">
+            {r.video ? (
+              <video src={r.video} poster={r.photo} controls muted playsInline preload="none" aria-label={r.photoAlt} className="aspect-[4/5] w-full bg-secondary object-cover" />
+            ) : (
             <img src={r.photo} alt={r.photoAlt} loading="lazy" decoding="async" width={600} height={750} className="aspect-[4/5] w-full object-cover" />
+            )}
             <div className="space-y-2 p-3 sm:p-4">
               <Stars value={r.rating} />
               <p className="text-sm leading-relaxed text-foreground">“{r.comment}”</p>
