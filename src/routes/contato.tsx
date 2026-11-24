@@ -22,7 +22,7 @@ function ContactPage() {
         <a href={STORE.social.instagram} target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-border bg-card p-6 transition hover:border-primary">
           <Instagram className="h-7 w-7 text-primary" />
           <p className="mt-3 font-display text-2xl font-semibold">Instagram</p>
-          <p className="text-muted-foreground">Novidades e lançamentos</p>
+          <p className="text-muted-foreground">{STORE.instagramHandle} · {STORE.instagramFollowers} seguidores</p>
         </a>
       </div>
     </>

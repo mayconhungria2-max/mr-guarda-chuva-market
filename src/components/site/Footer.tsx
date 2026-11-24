@@ -36,6 +36,7 @@ export function Footer() {
             <li><Link to="/sobre" className="hover:text-primary">Sobre a Mr Guarda Chuva</Link></li>
             <li><Link to="/contato" className="hover:text-primary">Contato</Link></li>
             <li><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-primary">WhatsApp {STORE.whatsappDisplay}</a></li>
+            <li><a href={STORE.social.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-primary">Instagram {STORE.instagramHandle}</a></li>
           </ul>
           <p className="mt-4 text-xs text-muted-foreground">Pagamento: Pix · Cartão de crédito · Boleto</p>
         </div>
