@@ -5,6 +5,7 @@ import { STORE } from "@/lib/store-config";
 import { formatBRL } from "@/lib/format";
 import { ProductGrid } from "@/components/site/ProductCard";
 import { Button } from "@/components/ui/button";
+import { CustomerReviews } from "@/components/site/CustomerReviews";
 
 const featuredCollections = ["invertidos", "resistentes-ao-vento", "protecao-uv", "premium"]
   .flatMap((slug) => {
@@ -134,6 +135,7 @@ function Home() {
         <ProductGrid products={novidades} />
       </section>
 
+      <CustomerReviews />
 
       <section className="mx-auto max-w-7xl px-4 pt-16">
         <div className="rounded-[2rem] border border-border bg-secondary/60 p-8 text-center md:p-12">
