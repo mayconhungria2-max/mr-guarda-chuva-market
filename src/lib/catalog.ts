@@ -1,3 +1,10 @@
+import autoAnelPreto from "@/assets/products/auto-anel-preto.webp.asset.json";
+import autoAnelAzul from "@/assets/products/auto-anel-azul.webp.asset.json";
+import autoAnelBege from "@/assets/products/auto-anel-bege.webp.asset.json";
+import autoAnelCinza from "@/assets/products/auto-anel-cinza.webp.asset.json";
+import autoGrande from "@/assets/products/auto-grande.webp.asset.json";
+import autoMini from "@/assets/products/auto-mini.webp.asset.json";
+import autoClassico from "@/assets/products/auto-classico.webp.asset.json";
 import imgClassicoVerde from "@/assets/products/classico-verde.webp.asset.json";
 import imgCompactoPreto from "@/assets/products/compacto-preto.webp.asset.json";
 import imgCompactoCinza from "@/assets/products/compacto-cinza.webp.asset.json";
@@ -399,6 +406,82 @@ export const PRODUCTS: Product[] = [
     ],
     sizes: [{ label: "Único" }],
     popularity: 68,
+  },
+  {
+    slug: "guarda-chuva-automatico-cabo-anel",
+    name: "Automático Cabo Anel 12 Varetas",
+    tagline: "Abre e fecha num clique, à prova de vento",
+    description:
+      "Guarda-chuva automático portátil com 12 varetas reforçadas, tecido 210T com revestimento vinil que repele a água e bloqueia o sol, e cabo ergonômico em anel para pendurar.",
+    highlights: ["12 varetas reforçadas", "Abre e fecha no botão", "Tecido 210T com proteção UV", "Cabo anel ergonômico"],
+    categories: ["automaticos", "compactos", "resistentes-ao-vento", "protecao-uv"],
+    audience: ["unissex"],
+    features: ["automatico", "compacto", "anti-vento", "protecao-uv"],
+    price: 59.9,
+    compareAtPrice: 79.9,
+    images: [autoAnelPreto.url, autoAnelAzul.url, autoAnelBege.url, autoAnelCinza.url],
+    colors: [
+      { name: "Preto", swatch: "#1f1f22", image: autoAnelPreto.url, stock: 25, sku: "MGC-AUT-ANL-PT" },
+      { name: "Azul", swatch: "#4b6a96", image: autoAnelAzul.url, stock: 15, sku: "MGC-AUT-ANL-AZ" },
+      { name: "Bege", swatch: "#d8cbb8", image: autoAnelBege.url, stock: 12, sku: "MGC-AUT-ANL-BG" },
+      { name: "Cinza", swatch: "#6f7277", image: autoAnelCinza.url, stock: 12, sku: "MGC-AUT-ANL-CZ" },
+    ],
+    sizes: [{ label: "Único" }],
+    popularity: 97,
+    isNew: true,
+  },
+  {
+    slug: "guarda-chuva-automatico-grande-fibra",
+    name: "Automático Grande Fibra de Vidro",
+    tagline: "Cobertura grande para duas pessoas",
+    description:
+      "Modelo longo com abertura automática, 12 varetas em fibra de vidro flexível que não entortam com o vento e cabo emborrachado antiderrapante.",
+    highlights: ["12 varetas em fibra de vidro", "Abertura automática", "Cobertura extra grande", "Cabo emborrachado"],
+    categories: ["automaticos", "resistentes-ao-vento", "masculinos", "tradicionais"],
+    audience: ["unissex", "masculino"],
+    features: ["automatico", "anti-vento", "tradicional"],
+    price: 79.9,
+    compareAtPrice: 99.9,
+    images: [autoGrande.url],
+    colors: [{ name: "Azul-marinho", swatch: "#1f2f57", image: autoGrande.url, stock: 18, sku: "MGC-AUT-GRD-AM" }],
+    sizes: [{ label: "Único" }],
+    popularity: 88,
+    isNew: true,
+  },
+  {
+    slug: "guarda-chuva-mini-automatico-capsula",
+    name: "Mini Automático com Estojo Cápsula",
+    tagline: "Ultra leve, cabe no bolso da bolsa",
+    description:
+      "Mini guarda-chuva dobrável em cinco partes com botão de abrir e fechar, proteção UV e estojo cápsula rígido que mantém a bolsa seca.",
+    highlights: ["Estojo cápsula", "Botão abre e fecha", "Ultra leve", "Proteção UV"],
+    categories: ["automaticos", "compactos", "femininos", "protecao-uv"],
+    audience: ["feminino", "unissex"],
+    features: ["automatico", "compacto", "protecao-uv"],
+    price: 69.9,
+    images: [autoMini.url],
+    colors: [{ name: "Rosa", swatch: "#f2c4cc", image: autoMini.url, stock: 14, sku: "MGC-AUT-MIN-RS" }],
+    sizes: [{ label: "Único" }],
+    popularity: 84,
+    isNew: true,
+  },
+  {
+    slug: "guarda-chuva-automatico-classico-madeira",
+    name: "Automático Clássico Cabo J Madeira",
+    tagline: "Elegância com abertura no botão",
+    description:
+      "Guarda-chuva longo de estilo clássico com abertura automática, haste e cabo J em madeira e tecido preto de secagem rápida.",
+    highlights: ["Cabo J em madeira", "Abertura automática", "Tecido de secagem rápida", "Estilo social"],
+    categories: ["automaticos", "premium", "masculinos", "tradicionais"],
+    audience: ["unissex", "masculino"],
+    features: ["automatico", "premium", "tradicional"],
+    price: 119.9,
+    compareAtPrice: 149.9,
+    images: [autoClassico.url],
+    colors: [{ name: "Preto", swatch: "#1f1f22", image: autoClassico.url, stock: 10, sku: "MGC-AUT-CLS-PT" }],
+    sizes: [{ label: "Único" }],
+    popularity: 76,
+    isNew: true,
   },
 ];
 
