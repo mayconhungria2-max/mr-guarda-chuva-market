@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Preserve the imported TanStack storefront and static catalog; why: source has no database or visitor accounts to migrate.
+- Keep cart and favorites in the existing browser-only ShopProvider with guarded storage reads and writes; why: preserve device persistence without hydration errors or storage crashes.
+- Keep checkout as a WhatsApp handoff, and render its coupon control without a nested form; why: preserve the real order channel and prevent coupon submissions from submitting delivery data.
+- Keep ViaCEP in a cancellable browser hook with current-CEP guards and manual-edit protection; why: no credentials are needed and late responses must not overwrite customer changes.
+- Preserve the original image bytes through project-scoped asset pointers; why: copied pointers from another project do not resolve locally.
+- Preserve AI recommendations in the existing server function and gateway SDK; why: keep its catalog constraints and credentials off the browser.
+- Keep customer reviews in CustomerReviews with explicit demo/verified flags; why: sample reviews must never show as real buyers or verified purchases.
+- No backend is connected; the copied Supabase integration was removed; why: the storefront uses only a static catalog and browser storage.
