@@ -24,3 +24,13 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Publicar na Cloudflare Workers
+
+- Build: `npm run build` (gera `dist/client` com arquivos estáticos e `dist/server` com o Worker + `wrangler.json`).
+- Deploy manual: `npx wrangler login` e depois `npm run deploy`.
+- Via GitHub (Cloudflare → Workers & Pages → Create → Import a repository):
+  - Build command: `npm run build`
+  - Deploy command: `npx wrangler deploy --config dist/server/wrangler.json`
+- Variável de ambiente (somente para a página "Recomendar" com IA): `LOVABLE_API_KEY` como *Secret* do Worker.
+- Todas as fotos e o vídeo ficam em `public/images/` e são servidos pelo próprio Worker.

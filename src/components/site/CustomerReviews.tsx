@@ -1,18 +1,18 @@
 import { useState } from "react";
 import { Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import azul from "@/assets/reviews/azul-aberto.webp.asset.json";
-import preto from "@/assets/reviews/cliente-preto-aberto.webp.asset.json";
-import interno from "@/assets/reviews/interno-reforcado.webp.asset.json";
-import transpRosa from "@/assets/reviews/transparente-rosa-fechado.webp.asset.json";
-import transpAberto from "@/assets/reviews/transparente-aberto.webp.asset.json";
-import transpRua from "@/assets/reviews/transparente-rua.webp.asset.json";
-import branco from "@/assets/reviews/branco-fechado.webp.asset.json";
-import brancoCabo from "@/assets/reviews/branco-cabo.webp.asset.json";
-import vermelho from "@/assets/reviews/vermelho-aberto.webp.asset.json";
-import video from "@/assets/reviews/avaliacao-cliente-video.mp4.asset.json";
-import videoCapa from "@/assets/reviews/avaliacao-cliente-video-capa.webp.asset.json";
-import marinho from "@/assets/reviews/marinho-mesa.webp.asset.json";
+const azul = { url: "/images/reviews/azul-aberto.webp" };
+const preto = { url: "/images/reviews/cliente-preto-aberto.webp" };
+const interno = { url: "/images/reviews/interno-reforcado.webp" };
+const transpRosa = { url: "/images/reviews/transparente-rosa-fechado.webp" };
+const transpAberto = { url: "/images/reviews/transparente-aberto.webp" };
+const transpRua = { url: "/images/reviews/transparente-rua.webp" };
+const branco = { url: "/images/reviews/branco-fechado.webp" };
+const brancoCabo = { url: "/images/reviews/branco-cabo.webp" };
+const vermelho = { url: "/images/reviews/vermelho-aberto.webp" };
+const video = { url: "/images/reviews/avaliacao-cliente-video.mp4" };
+const videoCapa = { url: "/images/reviews/avaliacao-cliente-video-capa.webp" };
+const marinho = { url: "/images/reviews/marinho-mesa.webp" };
 
 type Review = { id: string; author: string; variant?: string; rating: number; comment: string; photo: string; photoAlt: string; video?: string };
 
