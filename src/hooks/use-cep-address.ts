@@ -31,7 +31,15 @@ export function useCepAddress() {
             uf: editedFields.current.has("uf") ? previous.uf : result.uf,
           }));
           setStatus("idle");
-        } else setStatus("not-found");
+        } else {
+          setAddress((previous) => ({
+            endereco: editedFields.current.has("endereco") ? previous.endereco : "",
+            bairro: editedFields.current.has("bairro") ? previous.bairro : "",
+            cidade: editedFields.current.has("cidade") ? previous.cidade : "",
+            uf: editedFields.current.has("uf") ? previous.uf : "",
+          }));
+          setStatus("not-found");
+        }
       })
       .catch(() => {
         if (active && currentCep.current === cep) setStatus("error");
