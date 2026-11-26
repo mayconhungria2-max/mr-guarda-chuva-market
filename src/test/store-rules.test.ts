@@ -5,6 +5,12 @@ import { whatsappLink } from "@/lib/store-config";
 import { parseSavedCart } from "@/lib/shop-store";
 
 describe("store rules", () => {
+  it("uses the supplied Wiven offer only for the pink princess curtain umbrella", () => {
+    const rosa = PRODUCTS.find((p) => p.slug === "guarda-chuva-cortina-princesa-rosa");
+    expect(rosa?.checkoutUrl).toBe("https://checkout.wiven.com.br/checkout/cmwwyjqb13mqg01olzrohwkj5?offer=QZ9I9B1");
+    expect(PRODUCTS.filter((p) => p.checkoutUrl).map((p) => p.slug)).toEqual(["guarda-chuva-cortina-princesa-rosa"]);
+  });
+
   it("never shows measurements for a size without confirmed measurements", () => {
     const urbano = PRODUCTS.find((p) => p.slug === "guarda-chuva-cortina-urbano-preto");
     const size = urbano?.sizes[0];

@@ -101,6 +101,7 @@ export type Product = {
   features: Feature[];
   price: number;
   compareAtPrice?: number;
+  checkoutUrl?: string;
   images: string[];
   colors: ColorVariant[];
   sizes: SizeOption[];
@@ -144,6 +145,7 @@ const CORTINA_SUPPLIER_SIZE: SizeOption = {
 export const PRODUCTS: Product[] = [
   {
     slug: "guarda-chuva-cortina-princesa-rosa",
+    checkoutUrl: "https://checkout.wiven.com.br/checkout/cmwwyjqb13mqg01olzrohwkj5?offer=QZ9I9B1",
     name: "Cortina Princesa Rosa",
     tagline: "Tiara dourada, rosas e cortina transparente",
     description: CORTINA_DESC,

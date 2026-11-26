@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { ProductGrid } from "@/components/site/ProductCard";
 import { MeasurementsTable } from "@/components/site/SizeGuide";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/produto/$slug")({
   loader: ({ params }) => {
@@ -92,6 +93,10 @@ function ProductPage() {
 
   function add(goToCheckout: boolean) {
     if (stock <= 0) return;
+    if (goToCheckout && product.checkoutUrl) {
+      window.location.assign(product.checkoutUrl);
+      return;
+    }
     addItem({ slug: product.slug, color: color.name, size: sizeLabel, quantity: qty });
     if (goToCheckout) navigate({ to: "/checkout" });
     else
@@ -260,14 +265,14 @@ function ProductPage() {
               <Heart className={cn("h-5 w-5", fav && "fill-primary text-primary")} />
             </button>
           </div>
-          <button
+          <Button
             type="button"
             disabled={stock <= 0}
             onClick={() => add(true)}
             className="mt-3 h-12 w-full rounded-full bg-primary font-semibold text-primary-foreground shadow-soft transition hover:bg-primary/90 disabled:opacity-50"
           >
             Comprar agora
-          </button>
+          </Button>
 
           <ul className="mt-6 space-y-2 rounded-2xl bg-secondary/60 p-4 text-sm">
             <li className="flex gap-3"><Truck className="h-5 w-5 shrink-0 text-primary" /> Frete grátis em compras acima de {formatBRL(STORE.freeShippingFrom)}. Prazo e valor confirmados no fechamento do pedido.</li>

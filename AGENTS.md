@@ -32,7 +32,7 @@ use the editor.
 ## Application architecture
 - Preserve the imported TanStack storefront and static catalog; why: source has no database or visitor accounts to migrate.
 - Keep cart and favorites in the existing browser-only ShopProvider with guarded storage reads and writes; why: preserve device persistence without hydration errors or storage crashes.
-- Keep checkout as a WhatsApp handoff, and render its coupon control without a nested form; why: preserve the real order channel and prevent coupon submissions from submitting delivery data.
+- Keep the cart checkout as a WhatsApp handoff and its coupon control without a nested form; product-specific hosted checkout URLs are catalog data used only by that product's Buy now action, without adding it to the cart; why: preserve mixed-cart orders and avoid applying a single-product offer to other models or implying quantity synchronization.
 - Keep ViaCEP in a cancellable browser hook with current-CEP guards and manual-edit protection; why: no credentials are needed and late responses must not overwrite customer changes.
 - Preserve the original image bytes through project-scoped asset pointers; why: copied pointers from another project do not resolve locally.
 - Preserve AI recommendations in the existing server function and gateway SDK; why: keep its catalog constraints and credentials off the browser.
