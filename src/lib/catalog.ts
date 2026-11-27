@@ -20,6 +20,9 @@ const lotusVerde = { url: "/images/products/cortina-lotus-verde.webp" };
 const azulCoroa = { url: "/images/products/cortina-azul-coroa.webp" };
 const floralAmarelo = { url: "/images/products/cortina-floral-amarelo.webp" };
 const pretoUrbano = { url: "/images/products/cortina-preto-urbano.webp" };
+const frozen = { url: "/images/products/cortina-frozen.webp" };
+const frozenTopo = { url: "/images/products/cortina-frozen-topo.webp" };
+const frozenLateral = { url: "/images/products/cortina-frozen-lateral.webp" };
 const infantilCortina = { url: "/images/products/infantil-cortina-rosa.webp" };
 const classicoPreto = { url: "/images/products/classico-preto.webp" };
 const compactoMarinho = { url: "/images/products/compacto-marinho.webp" };
@@ -221,6 +224,27 @@ export const PRODUCTS: Product[] = [
     colors: [{ name: "Preto", swatch: "#1f1f22", image: pretoUrbano.url, stock: 10, sku: "MGC-CRT-URB-PT" }],
     sizes: [{ label: "Único", description: "Modelo adulto" }],
     popularity: 90,
+  },
+  {
+    slug: "guarda-chuva-cortina-frozen",
+    name: "Cortina Frozen",
+    tagline: "Castelo de gelo, flocos e cortina transparente",
+    description: CORTINA_DESC,
+    highlights: [
+      "Cúpula com estampa de castelo de gelo",
+      "Flocos de neve por toda a cortina",
+      "Zíper frontal de ponta a ponta",
+      "Base reforçada com aro de acabamento",
+    ],
+    categories: ["com-cortina", "femininos"],
+    audience: ["feminino"],
+    features: ["com-cortina"],
+    price: 319.9,
+    images: [frozen.url, frozenTopo.url, frozenLateral.url],
+    colors: [{ name: "Azul", swatch: "#4f8fd6", image: frozen.url, stock: 9, sku: "MGC-CRT-FRZ-AZ" }],
+    sizes: [CORTINA_SUPPLIER_SIZE],
+    popularity: 95,
+    isNew: true,
   },
   {
     slug: "capa-guarda-chuva-infantil-aranha",

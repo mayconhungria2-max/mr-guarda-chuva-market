@@ -7,6 +7,7 @@ export function useCepAddress() {
   const [status, setStatus] = useState<"idle" | "loading" | "not-found" | "error">("idle");
   const currentCep = useRef("");
   const editedFields = useRef(new Set<keyof DeliveryAddress>());
+  const autoFilled = useRef(false);
   const pending = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -16,7 +17,6 @@ export function useCepAddress() {
     }
     const controller = new AbortController();
     pending.current = controller;
-    editedFields.current.clear();
     let active = true;
     setStatus("loading");
     const timeout = setTimeout(() => controller.abort(), 10000);
@@ -24,6 +24,7 @@ export function useCepAddress() {
       .then((result) => {
         if (!active || currentCep.current !== cep || controller.signal.aborted) return;
         if (result) {
+          autoFilled.current = true;
           setAddress((previous) => ({
             endereco: editedFields.current.has("endereco") ? previous.endereco : result.endereco,
             bairro: editedFields.current.has("bairro") ? previous.bairro : result.bairro,
@@ -32,6 +33,7 @@ export function useCepAddress() {
           }));
           setStatus("idle");
         } else {
+          autoFilled.current = false;
           setAddress((previous) => ({
             endereco: editedFields.current.has("endereco") ? previous.endereco : "",
             bairro: editedFields.current.has("bairro") ? previous.bairro : "",
@@ -57,6 +59,10 @@ export function useCepAddress() {
     changeCep: (value: string) => {
       const formatted = formatCep(value);
       if (formatted !== currentCep.current) {
+        if (autoFilled.current) {
+          editedFields.current.clear();
+          autoFilled.current = false;
+        }
         currentCep.current = formatted;
         pending.current?.abort();
         setStatus("idle");

@@ -55,7 +55,7 @@ describe("preços definidos para os guarda-chuvas", () => {
 
   it("adultos com cortina custam R$ 319,90 em todas as opções", () => {
     const adults = PRODUCTS.filter((p) => p.features.includes("com-cortina") && !p.audience.includes("infantil"));
-    expect(adults).toHaveLength(5);
+    expect(adults).toHaveLength(6);
     for (const product of adults) {
       expect(product.price).toBe(319.9);
       for (const size of product.sizes) expect(sizePrice(product, size)).toBe(319.9);
