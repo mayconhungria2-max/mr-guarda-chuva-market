@@ -154,7 +154,7 @@ export const PRODUCTS: Product[] = [
     audience: ["feminino"],
     features: ["com-cortina", "premium"],
     price: 319.9,
-    images: [princesaRosa.url, ruaRosa.url, collageCortinas.url],
+    images: [princesaRosa.url, ruaRosa.url],
     colors: [{ name: "Rosa", swatch: "#e65a8d", image: princesaRosa.url, stock: 12, sku: "MGC-CRT-PRN-RS" }],
     sizes: [CORTINA_SUPPLIER_SIZE],
     popularity: 100,
