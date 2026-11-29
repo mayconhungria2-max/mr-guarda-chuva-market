@@ -4,6 +4,13 @@ import { couponDiscount, findCoupon, hasFreeShipping, subtotalOf } from "@/lib/c
 import { formatBRL } from "@/lib/format";
 import { STORE } from "@/lib/store-config";
 import { useShop } from "@/lib/shop-store";
+import { useLocale } from "./LocaleProvider";
+
+function ChargedInBRL() {
+  const { prefs } = useLocale();
+  if (prefs.currency === "BRL") return null;
+  return <p className="text-xs text-muted-foreground">Valores convertidos são aproximados. O pagamento é cobrado em reais (BRL).</p>;
+}
 
 export function useTotals() {
   const { resolved, coupon } = useShop();
@@ -60,6 +67,7 @@ export function TotalsBlock() {
       ) : null}
       <div className="flex justify-between border-t border-border pt-3 text-base font-semibold"><dt>Total</dt><dd className="text-wine">{formatBRL(total)}</dd></div>
       <p className="text-xs text-muted-foreground">ou {formatBRL(total * (1 - STORE.pixDiscountPercent / 100))} no Pix</p>
+      <ChargedInBRL />
     </dl>
   );
 }

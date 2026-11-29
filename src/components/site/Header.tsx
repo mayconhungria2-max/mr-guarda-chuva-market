@@ -6,6 +6,7 @@ import { STORE } from "@/lib/store-config";
 import { formatBRL } from "@/lib/format";
 import { useShop } from "@/lib/shop-store";
 import { Logo } from "./Logo";
+import { LocaleSelector } from "./LocaleSelector";
 
 export function SearchBox({ autoFocus, defaultValue = "" }: { autoFocus?: boolean; defaultValue?: string }) {
   const navigate = useNavigate();
@@ -56,6 +57,8 @@ export function Header() {
           <span className="hidden whitespace-nowrap sm:inline">{STORE.pixDiscountPercent}% off no Pix</span>
           <span className="hidden whitespace-nowrap text-gold md:inline">·</span>
           <span className="hidden whitespace-nowrap md:inline">Cupom PRIMEIRACOMPRA: 10% na primeira compra</span>
+          <span className="whitespace-nowrap text-gold">·</span>
+          <LocaleSelector />
         </div>
       </div>
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">

@@ -17,6 +17,7 @@ import { Footer } from "@/components/site/Footer";
 import { MobileNav } from "@/components/site/MobileNav";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { ShopProvider } from "@/lib/shop-store";
+import { LocaleProvider } from "@/components/site/LocaleProvider";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -138,6 +139,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <LocaleProvider>
       <ShopProvider>
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
           Pular para o conteúdo
@@ -151,6 +153,7 @@ function RootComponent() {
         <WhatsAppButton />
         <Toaster position="top-center" />
       </ShopProvider>
+      </LocaleProvider>
     </QueryClientProvider>
   );
 }
